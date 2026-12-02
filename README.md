@@ -13,8 +13,8 @@ Contact: Favian.a.Gonzalez@outlook.com · linkedin.com/in/favian--gonzalez/
 | # | Title | Focus | Write-up |
 |---|-------|-------|----------|
 | 1 | Operation Dead Deploy | Governance forensics, deployment audit trail | [Click Here](https://github.com/Favian-G/security-portfolio/blob/main/DeadDeploy.md) |
-| 2 | The Stolen Identity | App registration attack kill chain (Entra ID) | [Click Here](https://github.com/Favian-G/security-portfolio/blob/main/The%20Stolen%20Identity.md)|
-| 3 | Privilege Audit | RBAC and least privilege | coming, week 3 |
+| 2 | The Stolen Identity | App registration attack kill chain (Entra ID) | [Click Here](https://github.com/Favian-G/security-portfolio/blob/main/The%20Stolen%20Identity.md) |
+| 3 | Privilege Audit | RBAC and least privilege | [Click Here](https://github.com/Favian-G/security-portfolio/blob/main/Privilege%20Audit.md) |
 | 4 | Spin Up and Lock Down | Compute attack surface | coming, week 4 |
 | 5 | Network the Operative | Network segmentation | coming, week 5 |
 | 6 | Bucket Looting | Storage exposure hunting | coming, week 6 |
