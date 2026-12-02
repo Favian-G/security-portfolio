@@ -16,7 +16,9 @@ Live multi-user Azure training tenant | with Reader acces | one PIM-eligible rol
 
 **| where principalId == 'insert orphaned principal ID'**
 
-**4. Privileged Identity Management (PIM) Export:** 
+**4. Privileged Identity Management (PIM) Export:** This is the place to see eligibility vs who currently has elevated privileges. This export also includes when and the reason why they requested elevated privileges. If we go under The Resource audit we are able to see a complete history of requested, approved, and denied fir privileges. **Drawbacks:** It will not include any assignments that are not under PIM
+<img width="876" height="670" alt="Screenshot 2026-12-01 at 10 11 47 PM" src="https://github.com/user-attachments/assets/b7b49227-068c-4fad-9436-ce0c65e3ba09" />
+
 
 
 ## Why the orphan matters at all? 
