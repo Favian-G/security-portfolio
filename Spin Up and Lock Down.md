@@ -1,6 +1,7 @@
 # Pre-production Deploy Review On a Intern Function App
 
 ## Environment / Scope:
+Live multi-user Azure training tenant, with Reader access
 
 ## Context: 
 An intern deployed a function service named "func-intern-notify" on Friday at 4:57pm, which goes against best practices. Now its Monday and I have been ticketed to review the service before it ships to production. 
