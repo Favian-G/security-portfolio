@@ -38,18 +38,20 @@ Moving onto how this function app authenticates to its dependent; System Assigne
 In contrast, Production Function apps have Access Restrictions to close any doors and have Unmatched rule action = Deny to ensure zero trust in this network.
 <img width="1140" height="383" alt="Screenshot 2026-12-12 at 1 57 51 PM" src="https://github.com/user-attachments/assets/7d608b6b-8f36-467a-9c0a-82f877262f8a" />
 
-**5. what do we fix first:** 
-
+**5. What do we fix first:** The "Intern-notes" Container needs to be remove immediately. This container has a public facing file that is accessible to anyone with the URL. The file contains a portion of the secret which can be used to attack the Function app.
 
 ## The Priority Call:
 
 | Priority:           | Why:                                                                                          |
 |------------------------------|--------------------------------------------------------------------------------------|
-|First: Intern-notes Container | Should be Deleted, this container holds a .txt file that contains part of the Secret |
-|Second: Replace the Secret    | The Function app should authenticate using a User Assigned identity, to avoid leaks  |
-|Third: Region                 |                     |
-|Forth                         |                     |
-|Fifth                         |                     |
-
+|First: "Intern-notes" Container | Should be Deleted, this container holds a .txt file that contains part of the Secret |
+|Second: Replace the Secret    | The Function app should authenticate using a User Assigned identity, to avoid credential leaks |
+|Third: Region                 | Region for the Interns Function app and Storage Account need to be updated to Central US to avoid unnecessary cost |
+|Forth: Access Restrictions    | There should be a baseline deny rule, also "Unmatched rule action" should be deny to ensure all doors are closed |            |
 
 ## Recommendations:
+- Go through this Check List before deploying a Resource:
+
+- [ ] Identities should be stored as User Assigned or System Assigned.
+- [ ] Check the Region for the deployment.
+- [ ] Ensure Access Restrictions are configured aligned with the specific Resource and Resource Group standards. 
