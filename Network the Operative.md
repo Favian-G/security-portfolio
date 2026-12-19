@@ -37,3 +37,8 @@ The app reaches the Customer-Data Storage Account in a few steps. It requests th
 
 Are the Security Engineers aware that the Customer-Data Storage Account is on a Routing Table set up for Forced Tunneling?
 If so, is there an advantage to this instead of inspecting all packets?
+
+## A VISUAL ON THE TRAFFIC PATH: 
+<img width="1085" height="148" alt="Screenshot 2026-12-18 at 9 20 55 PM" src="https://github.com/user-attachments/assets/53c9cc8b-d557-4991-a807-fb3fb93754b4" />
+
+
