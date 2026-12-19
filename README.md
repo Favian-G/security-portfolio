@@ -16,7 +16,7 @@ Contact: Favian.a.Gonzalez@outlook.com · linkedin.com/in/favian--gonzalez/
 | 2 | The Stolen Identity | App registration attack kill chain (Entra ID) | [Click Here](https://github.com/Favian-G/security-portfolio/blob/main/The%20Stolen%20Identity.md) |
 | 3 | Privilege Audit | RBAC and least privilege | [Click Here](https://github.com/Favian-G/security-portfolio/blob/main/Privilege%20Audit.md) |
 | 4 | Spin Up and Lock Down | Compute attack surface | [Click Here](https://github.com/Favian-G/security-portfolio/blob/main/Spin%20Up%20and%20Lock%20Down.md) |
-| 5 | Network the Operative | Network segmentation | coming, week 5 |
+| 5 | Network the Operative | Network segmentation | [Click Here](https://github.com/Favian-G/security-portfolio/blob/main/Network%20the%20Operative.md) |
 | 6 | Bucket Looting | Storage exposure hunting | coming, week 6 |
 | 7 | Find the Anomaly | Log analysis and KQL | coming, week 7 |
 | 8 | Hunt the Threat | SIEM operations (Sentinel) | coming, week 8 |
