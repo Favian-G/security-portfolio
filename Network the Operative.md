@@ -21,10 +21,19 @@ Our new service can reach the customer-data storage account, but I don't underst
 
 **3. The Route:** Taking a look at the Routing Table associated with the Subnet that we found, we can see that there is one entry with a Destination address of 0.0.0.0/0 and the Next Hope Type being a Virtual Appliance. So now things are staring to make sense, this is a classic forced tunnel. Meaning that traffic will be routed straight to the endpoint IP instead of routing to the Virtual Appliance if the destination address is more specific (longer prefix) than the 0.0.0.0/0 address which is the default.
 
-**4. The Private Endpoint:** Lets confirm the the endpoint by
+**4. The Private Endpoint:** Lets confirm the the endpoint, we can do this by going into the private endpoint sitting in the workload Subnet. 
 
-**5. The Name:
+**REMARK:** public access to the storage account is disabled, so the only way in is through a Private Endpoint that sits inside of the Subnet. 
 
-## THE ANSWER: 
+- **Ok back to the Trace:** inside of this private endpoint we can go into the DNS Configuration blade, and see the private IPv4 addresses (which this endpoint has a /32 Subnet Mask), that this endpoint has been assigned.
+**What does this tells us?** This tells us the reason why this endpoint never got routed to the Virtual Appliance. The prefix /32 that the endpoints IPv4 address has is more specific than the default Destination route of 0.0.0.0/0 , and the most specific address wins. So what happens is that the endpoint address overrides the default Destination address and routes straight to the Storage Account skipping the Virtual Appliance.
+
+**5 The Name:** The workload found the private IPv4 address by asking Azure DNS for the IP address of the storage account name. Azure DNS checked the private DNS zone and returned the private address to the workload. Traffic then went to the route table, where the 0.0.0.0/0 default route applies to the Subnet. The most specific route wins, so the /32 route for the storage account's private endpoint wins and sends traffic straight to the private endpoint, skipping the virtual appliance. From there, traffic flows through a Private Link to the storage account.
+
+## THE REPLY TO THE TICKET: 
+The app reaches the Customer-Data Storage Account in a few steps. It requests the storage account by name, and Azure DNS returns the private IP of the storage account's private endpoint, using the private DNS zone. The packet then checks the route table. The more specific route for that private IP wins over the default 0.0.0.0/0 route to the Virtual Appliance, so the packet goes straight to the private endpoint. From there, it travels through Private Link to the storage account, bypassing the firewall.How the app reaches the customer-data Storage Account comes down to five different paths. Starting with the app looking for a path to the Storage Account, it searches it by name, and Azures DNS looks up the IP Address to the endpoint that the storage account lives off of, and the DNS Zone returns it. The Packet now turns to the Routing Table and checks for the next hope, which is the IPv4 Address to the endpoint because this address is more specific than the default destination address to the Virtual Appliance (0.0.0.0/0). Now the Packet travels through the Private Link and arrives in the customer-data Storage Account.
 
 ## WHAT I WOULD FLAG: 
+
+Are the Security Engineers aware that the Customer-Data Storage Account is on a Routing Table set up for Forced Tunneling?
+If so, is there an advantage to this instead of inspecting all packets?
