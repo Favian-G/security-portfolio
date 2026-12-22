@@ -39,6 +39,8 @@ Are the Security Engineers aware that the Customer-Data Storage Account is on a 
 If so, is there an advantage to this instead of inspecting all packets?
 
 ## A VISUAL ON THE TRAFFIC PATH: 
-<img width="1085" height="148" alt="Screenshot 2026-12-18 at 9 20 55 PM" src="https://github.com/user-attachments/assets/53c9cc8b-d557-4991-a807-fb3fb93754b4" />
+<img width="944" height="100" alt="Screenshot 2026-12-22 at 5 39 16 PM" src="https://github.com/user-attachments/assets/120b8e81-3d78-4f25-9751-87fe404a10cf" />
+
+
 
 
