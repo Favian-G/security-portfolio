@@ -4,7 +4,7 @@
 Live multi-user Azure training tenant, with Reader access
 
 ## THE TICKET: 
-Our new service can reach the customer data storage account, but I don't understand why or how. Can someone walk me through the network path?
+Our new Azure service can reach the customer data storage account, but I don't understand why or how. Can someone walk me through the network path?
 
 ## THE TRACE: 
 
@@ -19,9 +19,9 @@ Our new service can reach the customer data storage account, but I don't underst
 
 <img width="1676" height="650" alt="Screenshot 2026-12-18 at 8 24 30 AM" src="https://github.com/user-attachments/assets/7d6ff4de-09a3-4288-ace7-4af29a461bf0" />
 
-**3. The Route:** Taking a look at the Routing Table associated with the Subnet that we found, we can see that there is one entry with a Destination address of 0.0.0.0/0 and the Next Hop Type being a Virtual Appliance. So now things are staring to make sense, this is a classic forced tunnel. Meaning that traffic will be routed straight to the endpoint IP instead of routing to the Virtual Appliance if the destination address is more specific (longer prefix) than the 0.0.0.0/0 address which is the default.
+**3. The Route:** Taking a look at the Routing Table associated with the Subnet that we found, we can see that there is one entry with a Destination address of 0.0.0.0/0 and the Next Hop Type being a Virtual Appliance. So now things are staring to make sense, this is a classic forced tunnel. **Meaning** that traffic will be routed straight to the endpoint IP instead of routing to the Virtual Appliance if the destination address is more specific (longer prefix) than the 0.0.0.0/0 address which is the default.
 
-**4. The Private Endpoint:** Lets confirm the the endpoint, we can do this by going into the private endpoint sitting in the workload Subnet. 
+**4. The Private Endpoint:** Lets confirm the endpoint, we can do this by going into the private endpoint sitting in the workload Subnet. 
 
 **REMARK:** public access to the storage account is disabled, so the only way in is through a Private Endpoint that sits inside of the Subnet. 
 
