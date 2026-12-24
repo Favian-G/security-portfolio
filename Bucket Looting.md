@@ -14,6 +14,7 @@ Every Azure blob on a Storage Account has its own name. Knowing that, we should 
 <img width="1274" height="521" alt="Screenshot 2026-12-23 at 7 28 59 PM" src="https://github.com/user-attachments/assets/3f1c16a9-ca14-428e-80f7-4bc57545d4ba" />
 
 ## THE KEY POSTURE:
+Lets take a look how this Storage Account can be access. There are Two different ways, the first one is by using Entra ID, or using the Account Key which bypasses Entra and should not be Enabled. In the Developers Storage Account under the Configuration blade we can see that they do have it Disabled, perfect identity is the only way in. Knowing this, we have to check what level privilege these identity hold.   
 
 
 ## THE NETWORK: 
