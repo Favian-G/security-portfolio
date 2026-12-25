@@ -38,3 +38,15 @@ We can take a look at the Key Vault that lives inside of the same Resources Grou
 <img width="1118" height="521" alt="Screenshot 2026-12-24 at 3 44 17 PM" src="https://github.com/user-attachments/assets/7e27d48a-99c5-446d-9ab0-755c6ad122db" />
 <img width="1173" height="603" alt="Screenshot 2026-12-24 at 3 10 35 PM" src="https://github.com/user-attachments/assets/e1d42217-ad42-433f-baa1-b224a1a6290b" />
 
+## Key Take away:
+**This Backup Storage Account CRUSHES** all the excellent security measures that were in place on the original Storage account (madhatlabchap6). **An attacker does not chase or prioritizes the hardest to get into Resource, the Backup is wide open to the internet with all the privileges a attack would love and with the same data that they desire.** 
+
+**Why do these things happen?** Someone wanted copies of data quickly, the secure way to do it was too slow and inconvenient for them so they made a throwaway copy. 
+
+**The recursing problem:** These "Throw Away" copies out live the task that it was used for. The person never gets to properly delete these copies, so they stay living on the Resource Group.
+
+**The reality:** This happens all the time, a temporary configuration gets forgotten about or overlooked. This is one of the most common causes of cloud data exposures, not something that should be done, **its something that all Analysis should be aware of.**
+
+<img width="925" height="338" alt="Screenshot 2026-12-25 at 12 17 43 AM" src="https://github.com/user-attachments/assets/8e6d61f1-94f7-422d-851f-6dbe0746742f" />
+
+
