@@ -26,7 +26,21 @@ That is a **Red Flag**, "ResultType_d" having a value of 0 means that was a succ
 - "target-user@madhat.invalid" has successfully login.
 
 # The Gap: 
-What could have the attacker reached with this access is my next question, but before I jump right into that let me take a look at what data is being lodged on the Storage Account?
+**What could have the attacker reached** with this access is my next question, but before I jump right into that let me take a look at what data is being lodged on the Storage Account. If I go into the Diagnostic settings blade under the storage account I can take a look at every part of the storage account that is being logged.. which is **nothing** in this storage account. Now this is very unusable because this storage account did have logging on before, this means that someone turned it off. 
+
+**Why would someone do this?** Turning off all the logs is like turning off the lights in a room, you wont be able to see anything that is happening in that space. That seems to be the goal of the attack, which is very common for attackers to do (MITRE ATT&CK T1685: Defense Impairment) to avoid any of there new activity to be traced.
+
+**REMARK:** Disabling logging is itself a management operation, so it left logs. Meaning there is a metric log of **when** this happened.
+
+<img width="1663" height="850" alt="Screenshot 2026-12-29 at 10 15 59 PM" src="https://github.com/user-attachments/assets/6fbfc709-ee47-41bf-8ded-5bb979f177db" />
+
+
+This is not ideal for me and the Security team, our visibility has been delimited; StorageRead, StorageWrite, and StorageDelete logs are no longer being recorded. The team and I can no longer trust the data in the storage account, confidentiality and integrity have both failed.
+
+**Overall I am questioning myself why was nobody paged?** So I took a look at the condition KQL that determines if a alert is going to be sent out based on explicit threshold of failed login attempts within a hour.
+<img width="852" height="427" alt="Screenshot 2026-12-30 at 1 01 52 PM" src="https://github.com/user-attachments/assets/f94c98d9-380d-47b7-9b7b-37e4f934ec6b" />
+
+
 
 # What I Would Do: 
 
