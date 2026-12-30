@@ -25,9 +25,8 @@ That is a **Red Flag**, "ResultType_d" having a value of 0 means that was a succ
 - "target-user@madhat.invalid" has 60 failed login attempts.
 - "target-user@madhat.invalid" has successfully login.
 
-
 # The Gap: 
-
+What could have the attacker reached with this access is my next question, but before I jump right into that let me take a look at what data is being lodged on the Storage Account?
 
 # What I Would Do: 
 
